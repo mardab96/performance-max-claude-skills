@@ -30,7 +30,10 @@ building before enough time has passed to know anything.
 
 1. Check elapsed time first, before looking at any number. If less than
    `learning.duration` has passed since a reset trigger, the readout is
-   premature and saying so is the entire answer.
+   premature and saying so is the entire answer. That wait is our rule of
+   thumb. Google says results usually settle in 1 to 2 conversion cycles,
+   depending on conversion volume, conversion cycle length and campaign
+   settings (`learning.google_note`).
 2. Establish the pre-period baseline with its own variance, not a single
    number. A change that moves CPA less than the pre-period week-to-week swing
    has not been detected at all. Run
@@ -83,10 +86,10 @@ following two weeks. Pre-period CPA ranged 49-58 week to week. Last year the
 same fortnight ran 12% above its own preceding month. A promotion ended 20
 July.
 
-Reading: 13 days have passed, under `learning.duration`, so the campaign is
-probably still in learning. "Probably" is doing real work there: a conversion
-goal change is our reading of Google's "composition change", not something
-Google lists (`learning.reset_triggers`). The rise to 71 is outside pre-period
+Reading: a significant conversion goal change is on Google's list of triggers
+(`learning.reset_triggers`). 13 days have passed, so the Learning status itself
+should be gone (`learning.google_note`). But that is still under
+`learning.duration`, our own wait, so the results may not have settled. The rise to 71 is outside pre-period
 variance of 49-58, so something moved. But two other explanations sit in the
 window: last year showed the same seasonal direction, and a promotion ended
 two days before the change.
@@ -100,7 +103,7 @@ candidate while calling the period unreadable is a hedge, not a finding.
 
 Revert decision: hold. Stop condition, if CPA is still above 65 on 12 August
 with the promotion effect washed out, revert the conversion goal and accept
-another learning period. That is the date the ranking becomes possible.
+another wait of `learning.duration`. That is the date the ranking becomes possible.
 
 ## Guardrails
 

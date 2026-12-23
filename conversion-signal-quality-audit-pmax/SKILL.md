@@ -90,8 +90,9 @@ is about 18.6, not 100.
 
 Output: "No. This campaign is optimising toward newsletter signups." One
 change: demote newsletter signup to secondary. Expect reported conversions to
-fall by roughly two thirds and the campaign to re-enter learning for up to
-`learning.duration`. That drop is the reporting getting honest.
+fall by roughly two thirds and the Learning status to come back for a few days
+(`learning.google_note`). Wait `learning.duration` before judging the results.
+That drop is the reporting getting honest.
 
 ## Guardrails
 

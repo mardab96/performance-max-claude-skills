@@ -151,9 +151,9 @@ blended account CPA improves.
 
 Not because the campaign is unstable, but because three approved changes are
 queued: conversion goal demotions, a tail exclusion and brand exclusions. The
-first is a learning event on our reading of Google's "composition change"
-(`learning.reset_triggers`), which is worth saying because the whole sequence
-below rests on it and Google does not list conversion goal changes by name.
+first is a learning event: Google lists a significant change to the conversion
+goals or actions as a trigger (`learning.reset_triggers`). The whole sequence
+below rests on it.
 
 Sequence, rather than all at once:
 

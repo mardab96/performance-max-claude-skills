@@ -87,18 +87,18 @@ each one cost 87.50 against 57.45. Spend was flat.
 Two things happened in that week and I cannot yet tell you how much each one
 did. The promotion finished on the 20th, which removed the discount a lot of
 those sales were riding on. On the 22nd we changed what the campaign counts as
-a result. Changes like that normally send it back into a learning period, so I
-am treating its own numbers as unreliable until around the 12th.
+a result. Results need time to settle after a change like that, so I am
+treating its own numbers as unreliable until around the 12th.
 
 One decision is worth making early: whether to repeat the promotion. If you
-want it back before the 12th, say so now, because running it during the
-relearning makes both harder to read and I would rather choose deliberately
+want it back before the 12th, say so now, because running it while results
+settle makes both harder to read and I would rather choose deliberately
 than by accident. Everything else waits until the 12th, when I will know
 whether the change is working and put it back if it is not."
 
 Note what this does and does not do. It reports the movement, because the
 numbers are real. It refuses to attribute the movement, because two candidate
-causes sit in a window the campaign is still relearning through. And it names
+causes sit in a window where results are still settling. And it names
 exactly one decision rather than opening with "nothing needs you" and then
 producing a decision two sentences later, which is the most common way this
 readout goes wrong.

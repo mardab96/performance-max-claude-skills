@@ -39,8 +39,8 @@ mixes products with incompatible economics.
 3. Check whether the current structure is already starving anything. A product
    segment getting almost no impressions inside a mixed campaign is the real
    argument for a split; a segment simply performing worse is not.
-4. Model the split cost: each new campaign restarts learning
-   (`learning.duration`), and the parent loses the volume the child takes.
+4. Model the split cost: each new campaign needs `learning.duration` before you
+   judge it, and the parent loses the volume the child takes.
 5. Consider the cheaper alternatives first and say which you rejected:
    listing group subdivision inside the same campaign, a separate asset group,
    a campaign-level exclusion, or nothing.
@@ -91,8 +91,8 @@ Output: "Split, but into two, not six." High-margin campaign covering four
 categories, low-margin campaign covering two, each with its own target ROAS.
 Rejected: split by category (volume cannot feed it), separate asset groups
 (does not allow separate ROAS targets, which is the actual goal here).
-Learning cost stated: both campaigns start fresh for up to
-`learning.duration`.
+Learning cost stated: both campaigns need `learning.duration` before anyone
+judges them.
 
 ## Guardrails
 

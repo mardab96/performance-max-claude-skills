@@ -1,6 +1,6 @@
 ---
 name: scaling-learning-phase-guardrail-pmax
-description: Decides whether a Performance Max campaign is stable enough to scale, and sizes the budget step so the increase does not reset what the campaign learned. Use before raising budget, after a performance drop, or when someone wants to know if a change caused the dip.
+description: Decides whether a Performance Max campaign is stable enough to scale, and sizes the budget step so the results stay readable. Use before raising budget, after a performance drop, or when someone wants to know if a change caused the dip.
 ---
 
 # Scaling and learning-phase guardrail
@@ -32,14 +32,16 @@ whether it was the market, the season or the last edit.
 2. Mark which changes are learning events (`learning.reset_triggers`). Two
    distinctions that people get wrong constantly, and both are worth stating in
    the output because they change what gets blamed:
-   - Budget changes are not on Google's list (`learning.budget_note`). They
-     cause volatility without formally restarting learning.
+   - Google says budget changes never trigger the Learning status
+     (`learning.budget_note`). List them separately, because results can still
+     move after them.
    - Changing the VALUE of an existing target is not the same as changing the
      bid strategy (`learning.target_change_note`). Moving tCPA from 70 to 60 is
      not a reset; switching from Maximise Conversions to tCPA is.
 3. For each reset, check whether `learning.duration` had elapsed before the
-   next change landed. A campaign edited more often than that never leaves
-   learning and its numbers are not readable.
+   next change landed. That wait is our rule of thumb, not Google's
+   (`learning.google_note`). A campaign edited more often than that never
+   settles and its numbers are not readable.
 4. Check whether the observation window is at least
    `learning.judgement_window`. Below that, a conclusion about a change is
    noise dressed as insight.
@@ -92,10 +94,10 @@ Input: budget raised from 200 to 400/day on 14 July. Conversion goal changed
 about 90 conversions/month.
 
 Reading: the budget doubled, which is far above `budget.step`, and five days
-later the conversion goal changed. Treat that as a learning event, while
-saying where the claim comes from: Google names a "composition change" and we
-read a conversion goal change as one (`learning.reset_triggers`). It is our
-reading, not Google's wording, and the freeze below rests on it. The CPA rise starts after both. Only 16 days have
+later the conversion goal changed. Only the second is a learning event: Google
+lists a significant change to the conversion goals or actions as a trigger
+(`learning.reset_triggers`) and says budget changes never are one
+(`learning.budget_note`). The freeze below rests on the goal change. The CPA rise starts after both. Only 16 days have
 elapsed, well under `learning.judgement_window`, so the campaign is not yet
 readable.
 
@@ -136,8 +138,9 @@ Then the budget, and the answer is not "raise it". The campaign is not
 spending the budget it has, so adding more buys nothing. The floor is telling
 you the target and the budget disagree, and the cheap side of that disagreement
 is the target: lowering it brings the floor down with it, and lowering a target
-VALUE does not restart learning (`learning.target_change_note`), so it costs no
-waiting period on top of the one already running. Raising budget on a campaign
+VALUE does not trigger the Learning status (`learning.target_change_note`).
+Results still need time to settle after it (`learning.google_note`), so it also
+waits until the freeze ends. Raising budget on a campaign
 with impression share to spare is the recommendation that dies the moment a
 client's analyst opens the account.
 

@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.0.1] - 2026-12-23
+
+### Fixed
+
+- What Google says about the Learning status, checked against
+  [its help page](https://support.google.com/google-ads/answer/13020501).
+  Budget changes never trigger it. A significant change to the conversion goals
+  or actions does. It never lasts more than 7 days, and results usually settle
+  in 1 to 2 conversion cycles.
+- The 3-week wait (`learning.duration`) was labelled as Google's number. It is
+  our own rule of thumb, and it now says so. The value is unchanged.
+
 ## [1.0.0] - 2026-08-04
 
 First public release. 15 skills.

@@ -50,8 +50,7 @@ about to add a sixth group to a campaign that cannot feed the five it has.
 - Group below the floor with a distinct product and a distinct page ->
   `monitor`, not consolidate. Some products are simply small.
 - Mixed theme (the "and" test fails) -> `approval_needed` on splitting, and
-  state the cost: the new group starts learning from scratch
-  (`learning.duration`).
+  state the cost: the new group needs `learning.duration` before you judge it.
 - Coverage below `asset.required_minimum` with NO Merchant Center feed ->
   `do_now` on assets, and structural work waits. Structure cannot fix a group
   that cannot serve.
