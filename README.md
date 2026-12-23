@@ -1,5 +1,7 @@
 # 15 Claude Skills for Google Ads Performance Max
 
+Full guide: [15 Claude Skills to Audit Performance Max](https://adlume.co/blog/claude-skills-performance-max/) on the AdLume blog.
+
 A pack of 15 production-ready Claude Skills for auditing Performance Max
 campaigns: brand cannibalization, conversion signal quality, spend exposure,
 asset groups, product feeds, scaling guardrails and the weekly readout.
