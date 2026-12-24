@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.1.1] - 2026-12-24
+
+### Fixed
+- Both scripts now stop instead of guessing when a number has a mark they do not know, such as an Arabic decimal mark. Before, `12.50` written that way was read as 1250.
+- `variance_check.py` also stops when one column has both `950` and `1.100`, because the dot then separates thousands. Before, `1.100` was read as 1.1. Export your file without the dot.
+
 ## [1.1.0] - 2026-10-12
 
 Refresh.

@@ -40,7 +40,9 @@ def _num(raw):
     s = str(raw).strip()
     if s in ("", "--", "-", "N/A"):
         return None
-    s = re.sub(r"[^\d,.\-]", "", s)
+    # Drop spaces and a currency mark at either end. Any other mark stays, so
+    # the cell is refused instead of read as a different number.
+    s = re.sub(r"^(?:[^\W\d_]+\.|[^\d.,()\-−])+|[^\d.,()\-−]+\.?$|[\s'’]", "", s)
     # Google exports use either 1,234.56 or 1.234,56 depending on locale.
     if "," in s and "." in s:
         s = s.replace(",", "") if s.rfind(".") > s.rfind(",") else s.replace(".", "").replace(",", ".")

@@ -38,7 +38,9 @@ def _num(raw):
     s = str(raw).strip()
     if s in ("", "--", "-", "N/A"):
         return None
-    s = re.sub(r"[^\d,.\-]", "", s)
+    # Drop spaces and a currency mark at either end. Any other mark stays, so
+    # the cell is refused instead of read as a different number.
+    s = re.sub(r"^(?:[^\W\d_]+\.|[^\d.,()\-−])+|[^\d.,()\-−]+\.?$|[\s'’]", "", s)
     if "," in s and "." in s:
         s = s.replace(",", "") if s.rfind(".") > s.rfind(",") else s.replace(".", "").replace(",", ".")
     elif "," in s:
@@ -84,6 +86,13 @@ def load(path, metric):
         raise SystemExit(
             "no column matching '%s'. Columns present: %s" % (metric, ", ".join(fields))
         )
+
+    # 950 next to 1.100 in one column: the dot separates thousands.
+    cells = [(r.get(metric_col) or "").strip() for r in rows]
+    if (any(re.fullmatch(r"[1-9]\d{0,2}(\.\d{3})+", c) for c in cells)
+            and any(re.fullmatch(r"[1-9]\d{0,2}", c) for c in cells)):
+        raise SystemExit("%s mixes whole numbers with values such as 1.234, so the dot looks like "
+                         "a thousands separator. Export it without the dot." % metric_col)
 
     series = []
     unknown_rows = []
