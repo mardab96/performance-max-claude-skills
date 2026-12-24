@@ -5,8 +5,8 @@ description: Checks what a Performance Max asset group is missing, separating Go
 
 # Asset coverage completeness
 
-Shared quality bar: `../references/output-standard.md`. All numbers cited here
-live in `../references/thresholds.md`.
+Shared quality bar: `../references/pmax-output-standard.md`. All numbers cited here
+live in `../references/pmax-thresholds.md`.
 
 Run this before `asset-group-structure-audit-pmax` recommends any structural
 change. Structure cannot fix a group Google has nothing to build with.
@@ -55,13 +55,14 @@ it is the reason this audit often does not get done.
    running.
 2. Then check against `asset.working_target`, and label these findings clearly
    as improvements rather than compliance failures.
-3. Check video separately, using `asset.video_note`. A group without video gets
-   an auto-generated one built from its images, which carries the brand into
-   YouTube whether or not anyone approved it. Say this, and do not call it a
-   compliance failure, because it is not one.
+3. Check video separately, using `asset.video_note`. If auto-generated video is
+   enabled, a group without video can get one built from its images, which
+   carries the brand into YouTube whether or not anyone approved it. If the
+   setting is off or unknown, say that instead. Do not call either case a
+   compliance failure, because video is optional.
 4. Check image aspect ratios. Landscape and square are required; portrait 4:5
    is optional, and its absence is understood to remove the group from
-   placements that need it (`thresholds.md`, Mechanism claims, tagged
+   placements that need it (`pmax-thresholds.md`, Mechanism claims, tagged
    [heuristic] because Google does not state it as a serving consequence),
    which reads like a targeting problem and is not.
 5. Check headline variety, not just count. Five headlines saying the same thing
@@ -82,8 +83,9 @@ it is the reason this audit often does not get done.
   not block structural work, because the group is serving.
 - Meets the minimum but below `asset.working_target` -> `test`, phrased as an
   improvement. Never `do_now`, and never phrased as a rule breach.
-- No video -> `test` on adding one, and state plainly that an auto-generated
-  one is already running in its place. Not `do_now`: the group is servable.
+- No video -> `test` on adding one. If auto-generated video is enabled, state
+  that it can run in its place; if it is off or unknown, state that instead.
+  Not `do_now`: the group is servable.
 - Missing portrait 4:5 -> `test`. It is the cheapest reach gain available in
   PMax, and it is still optional.
 - Automatically created assets on with no review process -> `approval_needed`
@@ -103,6 +105,8 @@ below the working target.
 Then `What this could not see`, `Missing data`, `Approval gates`.
 
 ## Practical example
+
+Illustrative made-up case, not a real account.
 
 Input: three groups. Group A: 11 headlines, 2 long headlines, 4 descriptions,
 all three image ratios, logo and business name present, 1 video, strength
@@ -139,8 +143,9 @@ those exist nothing else about that group matters and its structural
 recommendations elsewhere are blocked.
 
 Group B `test` on headlines first, since 5 against a band of 8-12 is the
-biggest gap, then on a video and a portrait image, with the note that an
-auto-generated video is already representing the brand on YouTube.
+biggest gap, then on a video and a portrait image. The output records whether
+auto-generated video is enabled; it does not assume one is representing the
+brand.
 
 Group A gets nothing. Inventing a recommendation for a compliant, at-target
 group is exactly the failure this skill opens by warning against.

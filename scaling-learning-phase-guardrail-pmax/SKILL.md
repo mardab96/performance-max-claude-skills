@@ -5,8 +5,8 @@ description: Decides whether a Performance Max campaign is stable enough to scal
 
 # Scaling and learning-phase guardrail
 
-Shared quality bar: `../references/output-standard.md`. All numbers cited here
-live in `../references/thresholds.md`.
+Shared quality bar: `../references/pmax-output-standard.md`. All numbers cited here
+live in `../references/pmax-thresholds.md`.
 
 ## Use this skill when
 
@@ -18,6 +18,7 @@ whether it was the market, the season or the last edit.
 - Change history: every budget change, bid strategy change, conversion goal
   change, asset group edit and status change, with dates.
 - Daily or weekly CPA and ROAS trend over at least the last 8 weeks.
+- Primary-conversion count for the trailing 30 days.
 - Campaign start date and current daily budget.
 - Target CPA or target ROAS, if one is set.
 - Impression share lost to budget. Without it the starve-floor rule cannot
@@ -71,9 +72,9 @@ whether it was the market, the season or the last edit.
 - Below `budget.starve_floor` and NOT losing impressions to budget -> the
   campaign is not spending what it already has, so more budget changes nothing.
   Say that instead, and look at the target.
-- A freeze and the starve floor both firing -> both, in that order
-  (`AGENTS.md`, precedence rule 6). Do nothing now; name budget as the lever
-  for when the window opens. Neither rule cancels the other.
+- A freeze and the starve floor both firing -> both, in that order: the freeze
+  wins on timing and the starve floor wins on direction. Do nothing now; name
+  budget as the lever for when the window opens. Neither rule cancels the other.
 - Below `conversion.volume_floor` -> refuse the trend read entirely and say
   why. Weekly CPA on a campaign with four conversions a week is not a signal.
 
@@ -88,6 +89,8 @@ Then the scaling plan as a short sequence of steps with dates, then
 `What this could not see`, `Missing data`, `Approval gates`.
 
 ## Practical example
+
+Illustrative made-up case, not a real account.
 
 Input: budget raised from 200 to 400/day on 14 July. Conversion goal changed
 19 July. CPA rose from 61 to 94 across late July. Target CPA 70. Campaign at
@@ -116,8 +119,8 @@ is `needs_data`, with the monthly ratio noted as a reason to expect it will not
 hold. Inventing the corroboration from an unrelated ratio would be the exact
 move this skill tells other people not to make. So only one rule actually fires here, not
 two: the freeze. The starve floor looked like it fired on the ratio and then
-failed its corroboration, which is not the same as a collision. `AGENTS.md`
-precedence rule 6 resolves two rules that both genuinely fire; it does not
+failed its corroboration, which is not the same as a collision. The
+both-in-order rule resolves two rules that both genuinely fire; it does not
 promote a flag that failed its own second half.
 
 Output: "Freeze, then look at the target." No further changes until 16 August.

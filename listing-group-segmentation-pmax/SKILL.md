@@ -5,8 +5,8 @@ description: Decides whether a retail Performance Max campaign should be split b
 
 # Listing group segmentation
 
-Shared quality bar: `../references/output-standard.md`. All numbers cited here
-live in `../references/thresholds.md`.
+Shared quality bar: `../references/pmax-output-standard.md`. All numbers cited here
+live in `../references/pmax-thresholds.md`.
 
 Splitting is the most over-prescribed move in retail PMax. This skill exists
 to say no more often than yes.
@@ -18,7 +18,8 @@ mixes products with incompatible economics.
 
 ## Required input
 
-- Product report with cost, conversions, conversion value.
+- Product report with cost, conversions, conversion value, and impressions per
+  product segment.
 - Current listing group structure.
 - Target ROAS, per segment if targets differ.
 - Margin by product or category if it exists.
@@ -76,6 +77,8 @@ Then the rejected cheaper alternatives with one line each on why, then
 `What this could not see`, `Missing data`, `Approval gates`.
 
 ## Practical example
+
+Illustrative made-up case, not a real account.
 
 Input: one campaign, 140 conversions/month, catalogue of 6 categories. The
 owner wants 6 campaigns. Margin runs 55-62% in four categories and 18-22% in

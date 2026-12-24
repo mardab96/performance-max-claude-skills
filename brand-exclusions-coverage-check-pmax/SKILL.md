@@ -5,8 +5,8 @@ description: Checks whether the brand exclusions on a Performance Max campaign a
 
 # Brand exclusions coverage check
 
-Shared quality bar: `../references/output-standard.md`. All numbers cited here
-live in `../references/thresholds.md`.
+Shared quality bar: `../references/pmax-output-standard.md`. All numbers cited here
+live in `../references/pmax-thresholds.md`.
 
 Run this after `brand-cannibalization-audit-pmax` has made the case for
 exclusions. That skill decides whether to exclude; this one checks whether the
@@ -20,10 +20,14 @@ wants to know why excluding the brand did not change anything.
 ## Required input
 
 - The brand exclusion list currently applied, exact entries.
+- Whether “Allow Shopping ads on searches that mention excluded brands” is
+  enabled for this PMax campaign.
 - PMax Insights, Search categories, from after the exclusions went live.
 - Known brand variants: misspellings, spacing variants, legacy names, product
   brand names, the founder's name if it is used as a brand.
 - Competitor brand names, if competitor traffic is a concern.
+- Campaign-level negative-keyword status and the inventory source for every
+  residual branded term, when a residual-term verdict is requested.
 
 ## Analysis workflow
 
@@ -32,7 +36,7 @@ wants to know why excluding the brand did not change anything.
 2. List every brand variant a real person might type. Misspellings, missing
    spaces, plurals, the .com typed as a word, the old company name. Compare
    against the applied list.
-3. State the inventory scope precisely (`thresholds.md`, Mechanism claims):
+3. State the inventory scope precisely (`pmax-thresholds.md`, Mechanism claims):
    brand exclusions apply to Search,
    Shopping AND YouTube search inventory. Display, Discover and non-search
    YouTube serving is not covered, so some branded-looking impressions persist
@@ -47,9 +51,10 @@ wants to know why excluding the brand did not change anything.
    label weight. If you have the search terms report, compute the flag properly
    and say so. If you do not, say the flag is uncomputed and that the residual
    category weight cannot tell you whether the exclusions are working.
-5. Separate two different failures: exclusions missing variants, versus
-   exclusions working while the remaining branded appearance sits in
-   uncovered inventory. The fix differs and confusing them wastes weeks.
+5. Separate three cases: a list missing variants; a Shopping residual allowed
+   by the campaign's “Allow Shopping ads” setting; and exposure in inventory
+   the exclusion does not reach. The fix differs and confusing them wastes
+   weeks.
 6. If competitor brands are excluded too, check whether that was intentional.
    Excluding competitor terms removes a genuine acquisition channel and is a
    business decision, not a hygiene one.
@@ -58,14 +63,17 @@ wants to know why excluding the brand did not change anything.
 
 - A plausible variant missing from the list -> `do_now` on adding it. Cheap,
   reversible, no learning cost.
-- Brand terms still appearing on Search or Shopping, and campaign-level
-  negative keywords are not in use -> `do_now` on those. They are the more
-  direct tool for specific terms than a brand exclusion list alone.
-- Brand terms appearing in YouTube SEARCH -> negatives are the wrong tool.
+- Brand terms still appearing on Shopping while “Allow Shopping ads on searches
+  that mention excluded brands” is enabled -> `approval_needed` to decide
+  whether that setting is intentional. Do not call it a failed exclusion.
+- Brand terms still appearing on Search or Shopping despite a complete list and
+  no Shopping allowance -> `approval_needed` to consider specific negative
+  keywords. Negatives can cover Search and Shopping, not YouTube Search.
+- Brand terms appearing in YouTube Search -> negatives are the wrong tool.
   They cover Search and Shopping inventory and not YouTube search
-  (`thresholds.md`, Mechanism claims), while brand exclusions do. Fix the
-  exclusion list instead, and do not send anyone chasing that leak with a tool
-  that cannot reach it.
+  (`pmax-thresholds.md`, Mechanism claims), while brand exclusions do. Investigate
+  the exclusion list instead, and do not send anyone chasing that exposure with
+  a tool that cannot reach it.
 - Branded CONVERSIONS still above `brand.overlap_flag`, measured from the
   search terms report, with a complete variant list -> the remaining exposure
   is in uncovered inventory; `monitor`, and stop treating it as a leak.
@@ -91,6 +99,8 @@ Then `What this could not see`, `Missing data`, `Approval gates`.
 
 ## Practical example
 
+Illustrative made-up case, not a real account.
+
 Input: exclusions applied 3 weeks ago covering "northwind" and "north wind".
 Search categories still show branded weight around 12%. No search terms report
 supplied. Known variants also include "northwnd" (a common typo) and "nw
@@ -106,8 +116,9 @@ them goes away with time.
 
 Output: "Two variants missing. Whether the exclusions are working is not
 answerable from this input." Add the two variants, `do_now`, because that is
-cheap, reversible and does not depend on the missing data (`AGENTS.md`,
-precedence rule 7). The working-or-not question is `needs_data`: it needs the
+cheap, reversible and does not depend on the missing data. A fix like that may
+proceed during a window, because the window blocks the verdict and not the
+housekeeping. The working-or-not question is `needs_data`: it needs the
 search terms report, and it needs six weeks. Re-read at 30 August with that
 report in hand. Note explicitly that some branded
 impressions will never disappear because display, Discover and non-search

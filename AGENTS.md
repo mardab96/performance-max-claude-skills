@@ -54,7 +54,7 @@ during a six-week window is fine. "Conclude the exclusions are working" is not.
 
 ## Numbers and mechanisms
 
-Every threshold lives in `references/thresholds.md` and nowhere else. Cite the
+Every threshold lives in `references/pmax-thresholds.md` and nowhere else. Cite the
 key, do not restate the value. If you need a number that is not there, add it
 there first with a unit and a tag, then cite it.
 
@@ -95,7 +95,7 @@ what to change and where, and stop there.
 
 A new skill needs: frontmatter with a natural activation phrase, the required
 input list, at least five workflow steps, decision rules whose thresholds all
-resolve to `references/thresholds.md`, an output format using the shared
+resolve to `references/pmax-thresholds.md`, an output format using the shared
 evidence and decision labels, one worked example with real arithmetic, and
 guardrails.
 

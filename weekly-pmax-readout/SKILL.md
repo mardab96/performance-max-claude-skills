@@ -5,8 +5,8 @@ description: Turns a week of Performance Max data into a short summary a client 
 
 # Weekly PMax readout
 
-Shared quality bar: `../references/output-standard.md`. All numbers cited here
-live in `../references/thresholds.md`.
+Shared quality bar: `../references/pmax-output-standard.md`. All numbers cited here
+live in `../references/pmax-thresholds.md`.
 
 This is the only skill in the pack whose output is written for someone who
 does not run the account. Every other skill talks to the operator; this one
@@ -19,7 +19,8 @@ campaign to a person who will not open Google Ads.
 
 ## Required input
 
-- Campaign performance this period and the comparable previous period.
+- Campaign performance for this period plus at least three comparable historic
+  periods.
 - Change history for the period.
 - Any findings already produced by other skills in this pack.
 - Business context: promotions, stock, seasonality, targets.
@@ -74,6 +75,8 @@ No metric names the reader would have to look up. No asset group names. No
 percentages without the underlying number when the base is small.
 
 ## Practical example
+
+Illustrative made-up case, not a real account.
 
 Input: spend 8,400 (prior 8,100), conversions 96 (prior 141), CPA 87.50
 (prior 57.45). Conversion goal changed 22 July. Promotion ended 20 July.

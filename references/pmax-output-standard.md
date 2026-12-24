@@ -8,7 +8,7 @@ Every skill returns, in this order:
 
 1. Its own findings table.
 2. `What this could not see` - the reporting limits that apply to this
-   specific answer. Cite `thresholds.md` (Reporting limits) rather than
+   specific answer. Cite `pmax-thresholds.md` (Reporting limits) rather than
    restating them.
 3. `Missing data` - the exact export or field that would change the answer,
    and which finding each one would firm up.
@@ -79,3 +79,29 @@ that is `medium` at best.
   `conversion.volume_floor`. Say the sample is too small instead.
 - Name missing data. An answer that hides its own gaps is worse than no
   answer, because it reads as complete.
+
+## When two rules fire at once
+
+Rules collide. This is the order, highest first. If a collision is not on this
+list, resolve it by the same principle: a rule about whether the data can be
+read outranks a rule about what to do with it.
+
+1. Conversion signal audit failed: it beats everything. The campaign is
+   optimising toward the wrong thing, so every verdict drops to `low` and
+   scaling is withdrawn.
+2. Campaign below `conversion.volume_floor`: it beats any period-over-period
+   read. Refuse the comparison rather than qualifying it.
+3. Learning event inside `learning.duration`: it beats any attribution. Give
+   the date the movement becomes readable.
+4. Below `asset.required_minimum`, no feed: it beats any structural
+   recommendation. Structure cannot fix a group that cannot serve. A group
+   below `asset.working_target` blocks nothing.
+5. Feed blockers found: they beat any share of spend or products. The shares
+   describe a partial catalogue until the blockers clear.
+6. A freeze (rule 3) and `budget.starve_floor` both genuinely fire: neither
+   wins outright. The freeze wins on timing and the starve floor wins on
+   direction, so do nothing now and name the budget question for when the
+   window opens. A starve floor that failed its corroboration has not fired.
+7. `do_now` on a fix and `monitor` on a window: a cheap, reversible fix with no
+   learning cost may proceed during a window. The window blocks the verdict, not
+   the housekeeping. Say which one you are doing.

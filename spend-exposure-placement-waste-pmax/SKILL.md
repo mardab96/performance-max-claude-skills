@@ -5,8 +5,8 @@ description: Ranks where a Performance Max campaign is showing up that it probab
 
 # Spend exposure and placement waste
 
-Shared quality bar: `../references/output-standard.md`. All numbers cited here
-live in `../references/thresholds.md`.
+Shared quality bar: `../references/pmax-output-standard.md`. All numbers cited here
+live in `../references/pmax-thresholds.md`.
 
 ## Use this skill when
 
@@ -18,6 +18,8 @@ the single most common suspicion about PMax.
 
 - The "where ads appeared" report (Campaigns > the PMax campaign > Insights,
   or the account-level placement report). Impressions only.
+- Channel performance report when the question concerns channel spend or
+  exposure.
 - PMax Insights, Search categories tab.
 - Asset group performance, if available.
 - Any existing account-level placement exclusions and content exclusion
@@ -28,13 +30,13 @@ the single most common suspicion about PMax.
 1. State the limit precisely, because it is narrower than most people think.
    Per PLACEMENT, Google reports impressions only, never cost and never
    conversions, so placement-level waste can be ranked but not priced. Per
-   CHANNEL, cost IS available since 2025 (`thresholds.md`, Reporting limits),
+   CHANNEL, cost IS available since 2025 (`pmax-thresholds.md`, Reporting limits),
    so "how much is going to display and video" is answerable and should be
    answered rather than refused. Ask for the channel performance report.
 2. Rank placements by impression volume. Mark each as plausible, questionable
    or implausible for the advertiser's actual audience.
 3. Group the questionable ones ONLY where the group is a real family per
-   `thresholds.md` (Denominators): one domain, one app, or one Google-defined
+   `pmax-thresholds.md` (Denominators): one domain, one app, or one Google-defined
    category. A theme you assembled yourself is not a family. If you do group,
    the group must clear `placement.waste_flag` on its own and you must list its
    members, because aggregating small families over the line is how a hunch
@@ -87,6 +89,8 @@ conversions per placement), `Missing data`, `Approval gates`.
 
 ## Practical example
 
+Illustrative made-up case, not a real account.
+
 Input: 2.1M impressions total. Top placements include a word-puzzle app
 (214k), a video-sharing app (156k), a recipe site (88k) and a set of parked
 domains (61k, four sites: two parked registrar pages and two link farms, listed
@@ -100,11 +104,11 @@ to make a bigger number; adding it to reach "about 20%" would be exactly the
 aggregation the threshold forbids. Cost per placement is unknown and
 unknowable from this report.
 
-Output: ranked table, then "app category exclusions, `do_now`". The
+Output: ranked table, then "app category exclusions, `approval_needed`". The
 parked-domain family sits at 2.9% of impressions, under the 5% bar, so it is
 `monitor` rather than an exclusion recommendation; saying so is the difference
 between a rule and a hunch. Stated clearly: per-placement saving cannot be
-quantified before the change, only observed after it. What CAN be quantified
+quantified before the change, only observed after it. What can be quantified
 now is the display and video share of spend, from the channel performance
 report, and that should be pulled before any exclusion is approved.
 

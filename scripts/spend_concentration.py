@@ -5,7 +5,7 @@ Implements the arithmetic for the skill `product-spend-concentration-pmax`.
 The skill owns the decision rules; this script owns the counting, so that two
 runs on the same export cannot disagree about the numbers.
 
-Thresholds referenced, both defined in ../references/thresholds.md:
+Thresholds referenced, both defined in ../references/pmax-thresholds.md:
   listing_group.spend_concentration  top 20% of products holding 70%+ of spend
   listing_group.zero_tail_flag       spend >= 3x target CPA with 0 conversions
 
@@ -34,12 +34,12 @@ VALUE_KEYS = ("conv. value", "conversion value", "total conv. value", "revenue")
 
 
 def _num(raw):
-    """Parse a Google Ads export cell into a float. Blank and '--' mean zero."""
+    """Parse an export cell; blank or invalid is unknown, never zero."""
     if raw is None:
-        return 0.0
+        return None
     s = str(raw).strip()
     if s in ("", "--", "-", "N/A"):
-        return 0.0
+        return None
     s = re.sub(r"[^\d,.\-]", "", s)
     # Google exports use either 1,234.56 or 1.234,56 depending on locale.
     if "," in s and "." in s:
@@ -49,7 +49,7 @@ def _num(raw):
     try:
         return float(s)
     except ValueError:
-        return 0.0
+        return None
 
 
 def _pick(fieldnames, candidates):
@@ -88,17 +88,33 @@ def load(path):
         )
 
     out = []
-    for r in rows:
+    unknown_required = []
+    for row_number, r in enumerate(rows, start=2):
         pid = (r.get(id_col) or "").strip()
-        if not pid or pid.lower().startswith("total"):
+        label = pid.casefold()
+        # The export's own totals line, not a product whose title starts with "Total".
+        if label in ("total", "totals", "grand total") or label.startswith("total:"):
             continue
+        if not pid:
+            continue
+        cost = _num(r.get(cost_col))
+        conversions = _num(r.get(conv_col))
+        if cost is None:
+            unknown_required.append(f"row {row_number} ({pid}): cost")
+        if conversions is None:
+            unknown_required.append(f"row {row_number} ({pid}): conversions")
         out.append(
             {
                 "product": pid,
-                "cost": _num(r.get(cost_col)),
-                "conversions": _num(r.get(conv_col)),
+                "cost": cost,
+                "conversions": conversions,
                 "value": _num(r.get(value_col)) if value_col else None,
             }
+        )
+    if unknown_required:
+        raise SystemExit(
+            "blank or non-numeric required values; not read as zero. "
+            "Fix the export: " + "; ".join(unknown_required)
         )
     return out
 

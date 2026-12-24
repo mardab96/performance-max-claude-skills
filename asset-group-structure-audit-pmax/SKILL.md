@@ -5,8 +5,8 @@ description: Checks whether Performance Max asset groups map cleanly onto real p
 
 # Asset group structure audit
 
-Shared quality bar: `../references/output-standard.md`. All numbers cited here
-live in `../references/thresholds.md`.
+Shared quality bar: `../references/pmax-output-standard.md`. All numbers cited here
+live in `../references/pmax-thresholds.md`.
 
 ## Use this skill when
 
@@ -19,14 +19,17 @@ about to add a sixth group to a campaign that cannot feed the five it has.
   video, landing page, conversions, spend.
 - The product or service list the campaign is meant to cover.
 - Campaign conversion volume for the same period.
+- Whether the campaign is linked to Merchant Center. This is required to apply
+  the coverage exception before making a structural recommendation.
 
 ## Analysis workflow
 
 1. Run the coverage check first, or confirm it has been run. Coverage outranks
-   structure (`AGENTS.md`, precedence rule 4), and a group below
-   `asset.required_minimum` is a coverage finding rather than a structural one,
-   even when it looks like a structural problem. Reclassify it before counting
-   groups.
+   structure: a group below `asset.required_minimum` blocks any structural
+   recommendation, because structure cannot fix a group that cannot serve, and a
+   group below `asset.working_target` blocks nothing. A group below the minimum
+   is a coverage finding rather than a structural one, even when it looks like a
+   structural problem. Reclassify it before counting groups.
 2. For each asset group, write down in one sentence what it is supposed to
    sell. If that sentence needs an "and", the group is mixed
    (`asset_group.theme_purity`).
@@ -34,9 +37,9 @@ about to add a sixth group to a campaign that cannot feed the five it has.
    usually a naming exercise, not a structure.
 4. Check conversion volume per group against `asset_group.volume_floor`.
    Groups below it cannot be optimised, only consolidated or fed more budget.
-5. Check asset coverage against `asset.required_minimum`. A group missing video
-   gets an auto-generated one, which is why some groups look cheap and
-   convert badly.
+5. Check asset coverage against `asset.required_minimum`. If auto-generated
+   video is enabled, a group missing video can receive one; without that
+   setting, do not assume it does.
 6. Count groups against total campaign conversions. More groups than the
    conversion volume can support is fragmentation, and it is the same defect
    as running too many campaigns.
@@ -74,6 +77,8 @@ Then `What this could not see`, `Missing data`, `Approval gates`.
 
 ## Practical example
 
+Illustrative made-up case, not a real account.
+
 Input: 5 asset groups, campaign at 46 conversions/month. Groups: "Main" (31
 conv, page /), "Brand" (9 conv, page /), "Summer promo" (4 conv, page
 /summer), "Accessories and spare parts" (2 conv, page /shop), "Test" (0 conv,
@@ -96,16 +101,14 @@ as live. Say which case you are in, every time.
 
 The order is forced here and it is worth naming: coverage outranks structure,
 so "Test" being unservable is dealt with first, and it is a coverage finding
-rather than a structural one. That leaves exactly one structural change.
+rather than a structural one. No structural recommendation is issued until that
+coverage blocker is fixed or the group is removed.
 
-Output: one structural change, "merge Main and Brand", because they share a
-page and neither carries a distinct theme. Separately, and not as a structural
-change, "Test" is `do_now` on either fixing its assets or removing it, since it
-currently cannot serve. "Accessories and spare parts" is `monitor`, not a
-split: splitting it takes the group count up while the volume supports fewer,
-and the "and" problem is real but cannot be fixed by adding groups this
-account cannot feed. "Summer promo" is `monitor` because a seasonal group with
-its own page is allowed to be small.
+Output: "Structural verdict paused. Test cannot serve." `do_now` on fixing
+Test's long headline and landscape image, or removing Test. After that, re-run
+the structural read. The likely next finding is that Main and Brand share a
+page and lack distinct themes, but it is not yet a recommendation. Accessories
+and spare parts and Summer promo remain unclassified until the blocker clears.
 
 ## Guardrails
 

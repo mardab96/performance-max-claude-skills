@@ -69,8 +69,8 @@ is fixed here rather than left to the reader:
 
 | Key | Value | Tag | Notes |
 |---|---|---|---|
-| `brand.overlap_flag` | branded conversions at **20%+ of PMax conversions**, from the search terms report | [heuristic] | One meter, not "categories or spend". With only Search categories, you cannot compute this: report the label count as a label count and say the size is unknown (see Denominators, branded share). |
-| `brand.cpa_gap_flag` | brand Search CPA below **50%** of PMax CPA | [heuristic] | Both sides must be computed on the same conversion basis. Comparing PMax purchases-only CPA against brand all-conversions CPA is the most common way this flag fires falsely. |
+| `brand.overlap_flag` | branded conversions at **20%+ of PMax conversions**, from the search terms report | [heuristic] | One meter, not "categories or spend". It flags reported branded-query overlap, not incrementality. With only Search categories, you cannot compute this: report the label count as a label count and say the size is unknown (see Denominators, branded share). |
+| `brand.cpa_gap_flag` | brand Search CPA below **50%** of PMax CPA | [heuristic] | Both sides must be computed on the same conversion basis. Comparing PMax purchases-only CPA against brand all-conversions CPA is the most common way this flag fires falsely. It identifies a cheaper observed route, not the counterfactual value of moving conversions. |
 
 ## Signal quality
 

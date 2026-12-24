@@ -86,11 +86,21 @@ def load(path, metric):
         )
 
     series = []
-    for r in rows:
+    unknown_rows = []
+    for row_number, r in enumerate(rows, start=2):
         d = _parse_date(r.get(date_col))
         v = _num(r.get(metric_col))
-        if d and v is not None:
+        if d is None:
+            unknown_rows.append(f"row {row_number}: date")
+        if v is None:
+            unknown_rows.append(f"row {row_number}: {metric_col}")
+        if d is not None and v is not None:
             series.append((d, v))
+    if unknown_rows:
+        raise SystemExit(
+            "blank or unparseable required values; not silently excluded. "
+            "Fix the export: " + "; ".join(unknown_rows)
+        )
     series.sort(key=lambda t: t[0])
     return series, metric_col
 

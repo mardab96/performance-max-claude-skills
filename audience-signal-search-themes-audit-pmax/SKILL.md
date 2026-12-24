@@ -5,10 +5,10 @@ description: Reviews the audience signals and search themes feeding a Performanc
 
 # Audience signal and search themes audit
 
-Shared quality bar: `../references/output-standard.md`. All numbers cited here
-live in `../references/thresholds.md`.
+Shared quality bar: `../references/pmax-output-standard.md`. All numbers cited here
+live in `../references/pmax-thresholds.md`.
 
-The most common misunderstanding this skill corrects (`thresholds.md`,
+The most common misunderstanding this skill corrects (`pmax-thresholds.md`,
 Mechanism claims): audience signals are a hint about where to start looking,
 not a targeting restriction. A campaign
 will serve outside them and is supposed to.
@@ -25,6 +25,8 @@ someone is about to add a fifth audience signal to fix targeting.
 - Search themes per asset group, if used.
 - The customer definition in the user's own words: who buys, who does not.
 - Asset group performance, so signals can be read against outcomes.
+- PMax Insights Search categories for the same period when search themes are
+  being reviewed; otherwise label that part `needs_data`.
 
 ## Analysis workflow
 
@@ -51,7 +53,7 @@ someone is about to add a fifth audience signal to fix targeting.
 
 - No first-party signal on any asset group -> `do_now` on adding a converter
   list. This is the highest-leverage change available in the whole skill.
-- Customer list below the Customer Match minimum (`thresholds.md`, Mechanism
+- Customer list below the Customer Match minimum (`pmax-thresholds.md`, Mechanism
   claims) -> `investigate`; the signal is inactive regardless of what the
   interface shows.
 - Search theme absent from Search categories after at least
@@ -71,6 +73,8 @@ Open with one line: is this campaign being steered, or is it guessing.
 Then `What this could not see`, `Missing data`, `Approval gates`.
 
 ## Practical example
+
+Illustrative made-up case, not a real account.
 
 Input: 3 asset groups. Group A has 4 interest signals and one demographic.
 Group B has a customer list of 340 emails plus 2 interests. Group C has a

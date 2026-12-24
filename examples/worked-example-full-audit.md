@@ -23,9 +23,9 @@ Two of three primary actions carry a fixed 25 while representing no revenue,
 which crosses `conversion.value_spread_flag`. Of 196 reported conversions, 118
 are carts and signups. The campaign has learned that carts are the cheap win.
 
-**Everything below inherits this.** `AGENTS.md` is explicit about what a
-failed signal audit does: every later verdict in the session drops to `low`
-confidence and scaling recommendations are withdrawn. So everything below is
+**Everything below inherits this.** A failed signal audit has one effect on the
+rest of the session: every later verdict drops to `low` confidence and scaling
+recommendations are withdrawn. So everything below is
 `low`, and that is not a formality. It means these findings are worth acting on
 in order of size, not worth defending to a client as precise.
 
@@ -117,7 +117,7 @@ PMax CPA on purchases only: 38,412 / 78 = 492.
 Search categories: 9 of 31 carry the brand name. No search terms report was
 supplied.
 
-**Verdict: confirmed in kind, unknown in size.** Two things are worth separating
+**Verdict: overlap candidate, size unknown.** Two things are worth separating
 here, because collapsing them is the easy mistake.
 
 What is measured: nothing about the branded share. 9 of 31 is a count of
@@ -127,21 +127,24 @@ which was not supplied, so the flag is uncomputed rather than crossed. There is
 a reason to look; there is no measured size, and any number stated here would
 be invented.
 
-What is also not clean, until we fix it: 492 is PMax cost over purchases only,
+What is also not clean until we fix it: 492 is PMax cost over purchases only,
 while 20.95 is brand cost over all 148 of its conversions. Comparing them is
 not a comparison. The workflow says pick one basis and apply it to both, so:
-on ALL primary conversions, PMax is 38,412/196 = 196.0 and brand is 20.95. The
+on all primary conversions, PMax is 38,412/196 = 196.0 and brand is 20.95. The
 flag needs brand CPA under half of PMax CPA; 20.95 is 10.7% of 196.0, so it
-fires comfortably on a like-for-like basis.
+fires on a like-for-like basis.
 
 Stated basis: all primary conversions, both sides. The purchases-only figure of
 492 is not used for this comparison, and the 23:1 ratio that would come from
 mixing the two bases is not quoted anywhere.
 
-`do_now` on pulling the search terms report, which converts this whole step
-from an estimate into a number. Brand exclusions stay `approval_needed` and
-should wait for it, with the consequence stated: reported PMax ROAS falls,
-blended account CPA improves.
+This is a reporting diagnostic, not a counterfactual. A lower brand Search CPA
+does not prove it would receive PMax's attributed conversions. Pull the search
+terms report first. If it confirms enough branded conversions to cross the
+flag, brand exclusions remain `approval_needed` and the test must state dates,
+brand Search coverage, primary outcome and a no-change comparison. Read total
+primary conversions or revenue as well as PMax ROAS before calling the result
+a win or loss.
 
 ---
 

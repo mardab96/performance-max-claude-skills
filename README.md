@@ -15,7 +15,7 @@ hand you a decision.
 | # | Skill | Folder | What it answers |
 |---|---|---|---|
 | 1 | Conversion signal quality audit | `conversion-signal-quality-audit-pmax` | Is this campaign optimising toward money, or toward the cheapest worthless outcome? |
-| 2 | Brand cannibalization audit | `brand-cannibalization-audit-pmax` | How much of the reported performance is branded demand the brand campaign would have won cheaper? |
+| 2 | Brand overlap audit | `brand-cannibalization-audit-pmax` | Is PMax reporting branded-query overlap, and what evidence would test whether an exclusion improves the total outcome? |
 | 3 | Brand exclusions coverage check | `brand-exclusions-coverage-check-pmax` | Do the brand exclusions actually cover the brand, and what do they never reach? |
 | 4 | Spend exposure and placement waste | `spend-exposure-placement-waste-pmax` | Where is this campaign showing up that it should not, given that Google hides per-placement cost? |
 | 5 | Asset group structure audit | `asset-group-structure-audit-pmax` | Do the asset groups map onto real products, and which single change would help most? |
@@ -56,28 +56,40 @@ only two of the fifteen skills call them.
 
 ```bash
 git clone https://github.com/mardab96/performance-max-claude-skills.git
-mkdir -p ~/.claude/skills
+mkdir -p ~/.claude/skills/scripts
 cp -r performance-max-claude-skills/*-pmax \
       performance-max-claude-skills/weekly-pmax-readout \
       performance-max-claude-skills/references \
-      performance-max-claude-skills/scripts \
       performance-max-claude-skills/examples \
-      performance-max-claude-skills/AGENTS.md \
       ~/.claude/skills/
+cp performance-max-claude-skills/scripts/spend_concentration.py \
+   performance-max-claude-skills/scripts/variance_check.py \
+   ~/.claude/skills/scripts/
 ```
 
-Four of those lines are not optional and it is worth knowing why:
+Three of those blocks are not optional and it is worth knowing why:
 
 - `references` holds every number the skills cite. Without it the thresholds
   do not resolve.
-- `scripts` is called by two skills.
-- `AGENTS.md` holds how the skills compose, including the rule that a failed
-  conversion signal audit drops every later verdict to low confidence. Without
-  it you have fifteen prompts rather than a system.
+- `scripts` holds the two helpers (`spend_concentration.py`,
+  `variance_check.py`) that two skills call. `check_examples.py` is a
+  maintenance script and stays in the cloned folder.
 - `examples` holds the sample exports the worked example runs against.
+
+`AGENTS.md` stays in the cloned repo as the contributor guide. The rules a skill
+needs at run time, including the rule that a failed conversion signal audit
+drops every later verdict to low confidence, are written inside the skills.
 
 Start a new Claude Code session afterwards. Skills activate on their own when
 the conversation matches their description.
+
+**Upgrading from an earlier install.** This version renames `references/thresholds.md` to `references/pmax-thresholds.md` and `references/output-standard.md` to `references/pmax-output-standard.md`. Several packs in this series used the plain names, and a shared `~/.claude/skills/references/` kept whichever pack was installed last. The `cp` commands above add the new files and remove nothing, so older `thresholds.md` and `output-standard.md` files stay in place. Do not delete them blindly: they may belong to another pack or be your own edits. Other packs in this series (Landing Pages, LinkedIn, GTM, B2B, Marketing Workflows, Codex Sol) still ship their own `references/output-standard.md`, so keep that file if you use any of them.
+
+Check each old file, with `thresholds.md` and then `output-standard.md` in place of `FILE`:
+
+1. Hash the installed file: `shasum -a 256 ~/.claude/skills/references/FILE`.
+2. Hash this pack's earlier copy from the repo history: `git -C performance-max-claude-skills show $(git -C performance-max-claude-skills rev-list -1 HEAD -- references/FILE)~1:references/FILE | shasum -a 256`.
+3. Same hash: it is this pack's earlier file and this pack no longer cites it, so you may delete it by hand. Different hash, or you edited it: keep it, or move it to a backup folder.
 
 ### Other clients
 
@@ -87,7 +99,7 @@ keeping `references/` and `scripts/` as siblings of the skill folders.
 ## How thresholds work
 
 Every number in this pack lives in exactly one place:
-`references/thresholds.md`. Skills cite it by key rather than restating the
+`references/pmax-thresholds.md`. Skills cite it by key rather than restating the
 value, so a threshold cannot drift between skills.
 
 Each entry is tagged:
@@ -97,7 +109,7 @@ Each entry is tagged:
   account's own history, and say which one you moved and why.
 
 Skills cite the key, not the value, so you will not see tags inside a skill.
-Follow the key into `references/thresholds.md` and the tag is there. If you find
+Follow the key into `references/pmax-thresholds.md` and the tag is there. If you find
 a bare number in a skill's decision rules with no key behind it, that is a bug.
 Open an issue.
 

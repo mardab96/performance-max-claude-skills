@@ -5,8 +5,8 @@ description: Reads what happened after a change to a Performance Max campaign an
 
 # Post-change readout
 
-Shared quality bar: `../references/output-standard.md`. All numbers cited here
-live in `../references/thresholds.md`.
+Shared quality bar: `../references/pmax-output-standard.md`. All numbers cited here
+live in `../references/pmax-thresholds.md`.
 
 ## Use this skill when
 
@@ -22,6 +22,7 @@ building before enough time has passed to know anything.
   widens the band and a shorter one narrows it, and two people pasting
   different amounts of history get different answers about whether anything
   happened. If fewer than 8 weeks exist, say so and treat detection as weaker.
+- Weekly primary-conversion counts for the same periods.
 - The equivalent period last year, if the account is old enough.
 - Any promotions, price changes, stock outages or PR events in the window.
 - Auction insights or impression share trend, if available.
@@ -80,6 +81,8 @@ stop condition, then `What this could not see`, `Missing data`,
 `Approval gates`.
 
 ## Practical example
+
+Illustrative made-up case, not a real account.
 
 Input: conversion goal changed 22 July. CPA rose from 54 to 71 over the
 following two weeks. Pre-period CPA ranged 49-58 week to week. Last year the

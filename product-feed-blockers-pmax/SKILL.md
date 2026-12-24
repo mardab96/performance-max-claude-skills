@@ -5,8 +5,8 @@ description: Finds the feed problems stopping products from serving in Performan
 
 # Product feed blockers
 
-Shared quality bar: `../references/output-standard.md`. All numbers cited here
-live in `../references/thresholds.md`.
+Shared quality bar: `../references/pmax-output-standard.md`. All numbers cited here
+live in `../references/pmax-thresholds.md`.
 
 ## Use this skill when
 
@@ -69,6 +69,8 @@ Then `What this could not see`, `Missing data`, `Approval gates`.
 
 ## Practical example
 
+Illustrative made-up case, not a real account.
+
 Input: 1,240 products in feed, 1,190 approved, 610 with impressions in the
 last 30 days.
 
@@ -79,9 +81,10 @@ the listing group structure entirely, and 90 lack GTIN on branded resale
 items.
 
 Output: "1,240 in feed, 1,190 approved, 610 serving." The listing group gap is
-the headline, `do_now`, because 400 products are excluded by structure rather
-than by any feed problem. GTIN gap second. The 50 disapprovals, which is where
-this review would normally have started, come third.
+the headline, `investigate` first, because 400 products are excluded by
+structure rather than by any feed problem. GTIN gap second. The 50
+disapprovals, which is where this review would normally have started, come
+third.
 
 ## Guardrails
 

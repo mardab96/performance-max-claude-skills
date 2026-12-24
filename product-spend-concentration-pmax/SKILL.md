@@ -5,8 +5,8 @@ description: Finds the products absorbing a Performance Max campaign's budget wi
 
 # Product spend concentration
 
-Shared quality bar: `../references/output-standard.md`. All numbers cited here
-live in `../references/thresholds.md`.
+Shared quality bar: `../references/pmax-output-standard.md`. All numbers cited here
+live in `../references/pmax-thresholds.md`.
 
 ## Use this skill when
 
@@ -17,7 +17,8 @@ which products are making the money and which are eating it.
 
 - Product report for the campaign: product ID or title, cost, conversions,
   conversion value, impressions, clicks.
-- Target ROAS or target CPA.
+- Target CPA. Target ROAS may be supplied as context, but the zero-tail rule
+  and required script need a target CPA.
 - Product margin data if it exists, even roughly, even as a category average.
 
 Without margin data every verdict below is about revenue, not profit. Say that
@@ -80,6 +81,8 @@ Then `What this could not see`, `Missing data`, `Approval gates`.
 
 ## Practical example
 
+Illustrative made-up case, not a real account.
+
 Input: 180 products, campaign cost 24,000, target ROAS 400%, target CPA 60.
 Top 12 products hold 17,040, which is 71% of spend. Ten of them run 380-520%
 ROAS. Two run 90% and 140% and cost 1,500 and 1,400. That leaves 6,960 across
@@ -87,7 +90,7 @@ the remaining 168 products, of which 23 have spent between 180 and 280 each
 with zero conversions, totalling 5,290.
 
 Reading: the 180 rows are spending products, not the catalogue (see
-Denominators in `thresholds.md`); the full feed is larger and this share does
+Denominators in `pmax-thresholds.md`); the full feed is larger and this share does
 not describe it. 12 of 180 spending products is 6.7%, holding 71% of spend, so
 both halves of `listing_group.spend_concentration` are crossed. Ten of the
 twelve beat target, so the concentration itself is healthy and no split is
@@ -98,8 +101,9 @@ a third of target, not half.
 
 Output: "A 23-product zero tail and two weak top sellers are costing 8,190 at
 below-target return, which is 34% of the campaign." Table, then
-`approval_needed` on excluding the tail (5,290) and on excluding the two top
-spenders (2,900).
+`approval_needed` on excluding the tail (5,290) and `investigate` the two top
+spenders (2,900): their concentration needs a margin and product-role check
+before anyone asks to exclude them.
 
 Both top spenders are losses, and this is where margin turns a soft verdict
 into a hard one. At 60% gross margin, breakeven is a ROAS of 167%: every 1 of

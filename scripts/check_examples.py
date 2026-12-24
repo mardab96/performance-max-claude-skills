@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Re-derive every worked example's arithmetic from references/thresholds.md.
+"""Re-derive every worked example's arithmetic from references/pmax-thresholds.md.
 
 Why this exists. Across three review rounds the same defect recurred: threshold
 values were edited with discipline and worked examples were edited by hand,
@@ -11,7 +11,7 @@ This is that equivalent. It hard-codes the inputs each example states and
 re-derives the conclusions from the current thresholds, so changing a threshold
 makes the affected examples fail here rather than in front of a reader.
 
-Run it after ANY change to references/thresholds.md, and before shipping.
+Run it after ANY change to references/pmax-thresholds.md, and before shipping.
 
     python3 scripts/check_examples.py
 
@@ -24,11 +24,11 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-THRESHOLDS = ROOT / "references" / "thresholds.md"
+THRESHOLDS = ROOT / "references" / "pmax-thresholds.md"
 
 
 def threshold_value(key, pattern, cast=float):
-    """Pull a live value out of thresholds.md so this script cannot drift from it."""
+    """Pull a live value out of pmax-thresholds.md so this script cannot drift from it."""
     text = THRESHOLDS.read_text()
     # The key must be the row's SUBJECT, not merely mentioned in it. Several
     # entries cite other keys in their notes, so a substring match lands on the
@@ -38,7 +38,7 @@ def threshold_value(key, pattern, cast=float):
         (l for l in text.splitlines() if l.lstrip().startswith("| `%s`" % key)), None
     )
     if row is None:
-        fail("threshold key %s not found in thresholds.md" % key)
+        fail("threshold key %s not found in pmax-thresholds.md" % key)
         return None
     m = re.search(pattern, row)
     if not m:
@@ -193,7 +193,7 @@ def report():
             print("  FAIL  %s" % f)
         print("\n%d failure(s)." % len(FAILURES))
         sys.exit(1)
-    print("All worked examples agree with references/thresholds.md.")
+    print("All worked examples agree with references/pmax-thresholds.md.")
 
 
 if __name__ == "__main__":

@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.1.0] - 2026-10-12
+
+Refresh.
+
+### Changed
+- README install block no longer copies repo-only files into `~/.claude/skills`.
+- Invariants cited by 3 skills, the full-audit example and `references/pmax-output-standard.md` are stated in place.
+- 15 worked examples labelled as illustrative.
+- Spend-concentration and variance helpers now stop on blank or invalid required export values instead of reading them as zero or silently excluding them.
+- 2026-12-24: the spend-concentration helper leaves out only the export's own totals row. A product whose name starts with "Total" is counted.
+- Includes the 1.0.1 fix below, carried over on 2026-12-23.
+
+### Renamed
+- `references/thresholds.md` is now `references/pmax-thresholds.md` and `references/output-standard.md` is now `references/pmax-output-standard.md`, because other packs ship files with the old names and a shared install overwrote one with another. Skills, helpers, README, AGENTS and the validator cite the new names; the values and wording are unchanged.
+- Upgrading: before deleting a `thresholds.md` or `output-standard.md` already in `~/.claude/skills/references/`, check which pack it came from (compare with each cloned pack, for example with `shasum`). Nothing here deletes the old ones for you.
+
 ## [1.0.1] - 2026-12-23
 
 ### Fixed

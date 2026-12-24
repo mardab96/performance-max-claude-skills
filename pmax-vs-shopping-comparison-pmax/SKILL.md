@@ -5,14 +5,14 @@ description: Compares Performance Max against a standard Shopping campaign cover
 
 # PMax versus Shopping comparison
 
-Shared quality bar: `../references/output-standard.md`. All numbers and
-platform facts cited here live in `../references/thresholds.md`.
+Shared quality bar: `../references/pmax-output-standard.md`. All numbers and
+platform facts cited here live in `../references/pmax-thresholds.md`.
 
 **Start by correcting the assumption almost everyone brings to this question.**
 Until October 2024, a PMax campaign automatically beat a standard Shopping
 campaign in the same account for the same product. That is no longer true. The
 higher Ad Rank serves, exactly as between any other pair of campaign types
-(`thresholds.md`, Auction behaviour). Most articles and most practitioners
+(`pmax-thresholds.md`, Auction behaviour). Most articles and most practitioners
 still repeat the old rule, so the first job of this skill is often to tell the
 user that the mechanism they are reasoning from was retired.
 
@@ -30,7 +30,9 @@ after PMax launched and someone wants to know whether to pause one.
 
 - Both campaigns: cost, conversions, conversion value, impression share and
   lost impression share (rank), over the same date range.
-- The product overlap: which items appear in both.
+- The overlapping-product subset, with performance for that subset rather than
+  campaign totals alone.
+- Comparable combined-account outcomes from before the second campaign launch.
 - Bid strategy and target for each campaign.
 - Launch dates and change history for both.
 - Attribution model and conversion window.
@@ -48,10 +50,10 @@ users most often omit. Without it, the central question cannot be answered.
    campaign type.
 3. Check the window is clean: no reset triggers (`learning.reset_triggers`)
    inside it for either campaign, and at least `learning.judgement_window` long.
-4. Read impression share lost to rank for the declining campaign. This is the
-   test that separates the two explanations. High rank-lost share means it is
-   losing the auction on merit, which is a bid, quality or feed problem, not a
-   structural inevitability.
+4. Read impression share lost to rank for the declining campaign. A high value
+   is evidence consistent with an Ad Rank loss and makes bid, feed, quality and
+   landing-page checks worth investigating. It does not identify which campaign
+   won a given auction or prove what caused the decline.
 5. Check attribution. With overlapping journeys, a conversion credited to one
    campaign may have been assisted by the other. Never present the split as
    clean.
@@ -65,21 +67,20 @@ users most often omit. Without it, the central question cannot be answered.
 
 - User is reasoning from PMax priority -> correct it first, `do_now`. Every
   downstream conclusion they have drawn from it is suspect.
-- Shopping declining with high impression share lost to rank -> the campaign is
-  losing on Ad Rank. `investigate` bid strategy, target, feed quality and
-  landing page experience before considering a pause. This is now the most
-  common correct answer and it did not exist as an answer before 2024.
+- Shopping declining with high impression share lost to rank -> `investigate`
+  bid strategy, target, feed quality and landing page experience before
+  considering a pause. Treat this as evidence of an Ad Rank issue to diagnose,
+  not proof that PMax caused the decline.
 - Shopping declining with low rank-lost share and stable impression share ->
-  demand shifted rather than the auction. `investigate` seasonality and total
-  demand.
+  `investigate` seasonality and total demand.
 - Product sets overlap and cannot be separated -> `needs_data`. Say the
   comparison as asked cannot be answered, and name the segmentation that would
   make it answerable.
 - Combined account performance improved after the launch -> `ignore` the
-  which-is-better question. Both are earning their place.
-- Combined performance flat while one campaign's numbers rose -> the second
-  campaign is absorbing existing demand. `investigate`, and call the rise
-  reallocation, not growth.
+  which-is-better question. Both may be earning their place.
+- Combined performance flat while one campaign's numbers rose -> `investigate`
+  overlap, demand and attribution. Do not call the rise reallocation without a
+  comparison that supports that causal conclusion.
 - Either campaign below `conversion.volume_floor` -> refuse the comparison and
   say why.
 - A pause test is proposed -> `approval_needed`, and the output must price two
@@ -104,6 +105,8 @@ stop condition, then `What this could not see`, `Missing data`,
 
 ## Practical example
 
+Illustrative made-up case, not a real account.
+
 Input: PMax launched 12 June. Shopping campaign running since March. Since
 mid-June Shopping conversions fell 62% while PMax reports 340 conversions at a
 better ROAS. Shopping impression share lost to rank rose from 18% to 54% over
@@ -113,27 +116,27 @@ Shopping and it is early September.
 
 Reading: the owner's stated reason for pausing is that PMax takes priority so
 Shopping cannot win. That has not been true since October 2024. The rank-lost
-share tripling to 54% says Shopping is losing the auction on Ad Rank, which is
-a fixable problem rather than a structural one. Separately, the account bought
-a 4% conversion gain for 27% more spend, so the launch mostly reallocated
-demand.
+share rose from 18% to 54%, consistent with an Ad Rank issue that needs a bid,
+target, feed and landing-page investigation. It does not show whether PMax won
+those auctions or caused the decline. Separately, the account bought a 4%
+conversion gain for 27% more spend. That is an expensive observed outcome, not
+proof of reallocated demand.
 
 Output: "Neither is clearly winning, and the reason you were given for pausing
-Shopping is out of date." Correction first. Then: Shopping's decline is an Ad
-Rank loss, so `investigate` its bid strategy and target before pausing, because
-a campaign losing on rank at a low target will keep losing after PMax is
-paused too. On the account view, spend rose 27% for a 4% gain, which is
-expensive growth and the real finding. Any pause test is `approval_needed` and
-should not run in September: it lands in Q4 build-up, and restarting the paused
-campaign afterwards costs a learning period on top.
+Shopping is out of date." Correction first. Then: `investigate` Shopping's bid
+strategy and target before considering a pause. Read combined-account outcomes
+and the overlapping-product subset in a predeclared test before calling either
+campaign causal. Any pause test is `approval_needed` and should not run in
+September: it lands in Q4 build-up, and restarting the paused campaign
+afterwards costs a learning period on top.
 
 ## Guardrails
 
 - Never state or imply that PMax outranks standard Shopping by campaign type.
   That rule was retired in October 2024.
-- Never read a Shopping decline as automatically mechanical, and never read it
-  as automatically a performance verdict either. Impression share lost to rank
-  is what separates them.
+- Never read a Shopping decline as automatically mechanical, a rank-loss value
+  as proof that PMax won, or either metric as a performance verdict. Rank loss
+  is evidence for an Ad Rank investigation.
 - Never compare campaign totals when the product sets differ.
 - Never present an attribution split between overlapping campaigns as clean.
 - Never recommend a pause test without pricing the restart and naming the

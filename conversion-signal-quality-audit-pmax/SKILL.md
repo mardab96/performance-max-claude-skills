@@ -5,8 +5,8 @@ description: Checks whether the conversion actions a Performance Max campaign op
 
 # Conversion signal quality audit
 
-Shared quality bar: `../references/output-standard.md`. All numbers cited here
-live in `../references/thresholds.md`.
+Shared quality bar: `../references/pmax-output-standard.md`. All numbers cited here
+live in `../references/pmax-thresholds.md`.
 
 This is the first skill to run on any PMax account. Every other diagnosis in
 this pack is unreliable while the signal is wrong, because PMax optimises
@@ -24,8 +24,8 @@ the campaign is actually bidding on.
   attribution model, counting setting.
 - The campaign's conversion goal configuration (account-default or
   campaign-specific).
-- CRM or offline outcomes for the same period if they exist: qualified leads,
-  closed deals, revenue.
+- CRM or offline outcomes for the same period and stated attribution window, if
+  they exist: qualified leads, closed deals, revenue.
 - How leads are qualified, in the user's own words.
 
 ## Analysis workflow
@@ -76,6 +76,8 @@ Then a single sentence naming the one change that would most improve the
 signal, then `What this could not see`, `Missing data`, `Approval gates`.
 
 ## Practical example
+
+Illustrative made-up case, not a real account.
 
 Input: three primary actions. "Contact form" 412 conversions, value 100.
 "Newsletter signup" 890 conversions, value 100. "Phone call 60s" 51

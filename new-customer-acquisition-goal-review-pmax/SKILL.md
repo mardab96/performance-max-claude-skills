@@ -5,8 +5,8 @@ description: Checks whether the new customer acquisition setting on a Performanc
 
 # New customer acquisition goal review
 
-Shared quality bar: `../references/output-standard.md`. All numbers cited here
-live in `../references/thresholds.md`.
+Shared quality bar: `../references/pmax-output-standard.md`. All numbers cited here
+live in `../references/pmax-thresholds.md`.
 
 ## Use this skill when
 
@@ -25,6 +25,8 @@ to tell new from returning.
   in place.
 - New versus returning customer split from the business, if it exists outside
   the ad account.
+- First-order revenue and margin, and documented lifetime value where it is
+  used to justify a premium.
 
 ## Analysis workflow
 
@@ -72,6 +74,8 @@ Then a plain-language line on what the setting is costing per new customer,
 then `What this could not see`, `Missing data`, `Approval gates`.
 
 ## Practical example
+
+Illustrative made-up case, not a real account.
 
 Input: value mode on, new customer value 40. Customer list of 12,000 emails,
 last refreshed 5 months ago, match rate unknown. Average first order 95,
